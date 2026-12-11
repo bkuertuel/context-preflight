@@ -7,13 +7,14 @@ import { severityAppearance, verdictAppearance, verdictHeadline } from './labels
 
 function Finding({ f }) {
   return (
-    <Inline space="space.100" alignBlock="start">
-      <Lozenge appearance={severityAppearance(f.severity)}>{f.severity}</Lozenge>
-      <Stack space="space.025">
+    // The detail sits below the title row: next to the lozenge, a long detail squeezed the label to "che…".
+    <Stack space="space.025">
+      <Inline space="space.100" alignBlock="center">
+        <Lozenge appearance={severityAppearance(f.severity)}>{f.severity}</Lozenge>
         <Text><Strong>{f.title}</Strong></Text>
-        <Text>{f.detail}</Text>
-      </Stack>
-    </Inline>
+      </Inline>
+      <Text>{f.detail}</Text>
+    </Stack>
   );
 }
 

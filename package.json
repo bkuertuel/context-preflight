@@ -1,0 +1,25 @@
+{
+  "name": "context-preflight",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Context Preflight: tells people and AI agents whether a Jira work item is safe to work on.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test --no-warnings \"test/**/*.test.js\"",
+    "check:ui": "node scripts/check-ui.mjs",
+    "check:manifest": "node scripts/check-manifest.mjs && node scripts/validate-manifest-forge.mjs"
+  },
+  "dependencies": {
+    "@forge/api": "8.5.1",
+    "@forge/bridge": "7.4.0",
+    "@forge/kvs": "2.1.3",
+    "@forge/react": "12.6.0",
+    "@forge/resolver": "2.0.2",
+    "react": "^18.2.0"
+  },
+  "devDependencies": {
+    "@forge/manifest": "^13.9.1",
+    "esbuild": "^0.28.2",
+    "yaml": "^2.9.1"
+  }
+}

@@ -1,0 +1,122 @@
+modules:
+  jira:issuePanel:
+    - key: context-preflight-panel
+      resource: issue-panel
+      resolver:
+        function: ui-resolver
+      render: native
+      title: Context Preflight
+      icon: resource:icons;preflight.svg
+  jira:projectPage:
+    - key: context-preflight-project
+      resource: project-page
+      resolver:
+        function: ui-resolver
+      render: native
+      title: Context Preflight
+      icon: resource:icons;preflight.svg
+
+  action:
+    - key: preflight-issue
+      name: Preflight a work item
+      function: preflight-issue-fn
+      actionVerb: GET
+      description: Checks if a Jira work item is safe to start or continue. Returns
+        GO, CHECK or STOP with evidence (open blockers, unanswered questions,
+        changes since work started, reopened links, plan contradictions). Key
+        optional on a work item.
+      inputs:
+        issueKey:
+          title: Work item key
+          type: string
+          required: false
+          description: The Jira work item key, for example PROJ-12. Leave empty to use the
+            work item the user is viewing.
+    - key: preflight-project
+      name: Preflight a project
+      function: preflight-project-fn
+      actionVerb: GET
+      description: Runs the preflight over up to 15 open work items of a Jira
+        project (work in progress first), ordered STOP, CHECK, GO, with the main finding
+        for each. Use it before planning or picking up work.
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: false
+          description: The Jira project key, for example PROJ. Leave empty to use the
+            project the user is viewing.
+    - key: preflight-my-work
+      name: Preflight my open work
+      function: preflight-my-work-fn
+      actionVerb: GET
+      description: Runs the preflight over the open work items assigned to the current
+        user (Teamwork Graph, with Jira search as fallback), ordered STOP,
+        CHECK, GO. Use it when the user asks what to work on next.
+      inputs:
+        note:
+          title: Optional note
+          type: string
+          required: false
+          description: Not used for the check. Leave empty.
+
+  rovo:agent:
+    - key: preflight-navigator
+      name: Preflight Navigator
+      description: Tells you whether a Jira work item is safe to work on, using its
+        blockers, history, comments and links.
+      icon: resource:icons;preflight.svg
+      prompt: resource:agent-prompt;preflight-navigator.md
+      conversationStarters:
+        - Is this work item safe to start?
+        - What changed since work started on this item?
+        - Which items in this project are blocked or drifted?
+        - What can I safely work on next?
+      actions:
+        - preflight-issue
+        - preflight-project
+        - preflight-my-work
+      followUpPrompt: Suggest one concrete next step, such as asking the person who
+        changed the description or resolving the blocker.
+
+  rovo:mcp:
+    - key: context-preflight-mcp
+      name: Context Preflight
+      tools:
+        - preflight-issue
+        - preflight-project
+        - preflight-my-work
+
+  function:
+    - key: ui-resolver
+      handler: index.handler
+    - key: preflight-issue-fn
+      handler: index.preflightIssueAction
+    - key: preflight-project-fn
+      handler: index.preflightProjectAction
+    - key: preflight-my-work-fn
+      handler: index.preflightMyWorkAction
+
+resources:
+  - key: issue-panel
+    path: src/frontend/issue-panel.jsx
+  - key: project-page
+    path: src/frontend/project-page.jsx
+  - key: icons
+    path: static/icons
+  - key: agent-prompt
+    path: prompts
+
+permissions:
+  scopes:
+    - read:jira-work
+    - storage:app
+    - read:graph:user:atlassian
+    - read:graph:issue:jira
+
+app:
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/6c3647de-44e1-4faf-b2a4-6a233d41ac5a

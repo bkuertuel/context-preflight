@@ -1,0 +1,12 @@
+{
+  "name": "amberline-review",
+  "private": true,
+  "version": "1.0.0",
+  "dependencies": {
+    "@knolo/cli": "6.2.11",
+    "@knolo/core": "6.2.4",
+    "@knolo/box": "0.1.2",
+    "@knolo/mcp": "0.2.4"
+  },
+  "license": "Apache-2.0"
+}

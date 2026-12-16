@@ -1,0 +1,7 @@
+ITEM	AMB-27	6
+1	SET	Include shipping
+2	REVIEW	1
+3	SET	Exclude shipping
+4	SET	Include shipping
+5	NOTE	Build passed
+6	REVIEW	1

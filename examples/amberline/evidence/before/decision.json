@@ -1,0 +1,12 @@
+{
+  "item": "AMB-27",
+  "decision": "GO",
+  "revision": 1,
+  "wording": "Include shipping",
+  "changes": [
+    1
+  ],
+  "review": 6,
+  "staleReviews": [],
+  "openDependencies": {}
+}

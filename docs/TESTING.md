@@ -8,28 +8,31 @@ Time needed: about 10 minutes. The app reads Jira only. It never edits your work
    `read:jira-work`, `storage:app`, `read:graph:user:atlassian`, `read:graph:issue:jira`.
 
 ## 2. Create test data (3 minutes)
-In any Jira software project (we call it `DEMO` below):
-1. Create a story **DEMO-A** "Add refund endpoint" with this description:
+Use a Jira software project where you can link work items and set due dates. Create two fresh stories outside a sprint. Keep other links and comments off these stories during the test.
+
+**Use your own keys.** In this example, the project key is `DEMO`. Jira assigns `DEMO-41` to the refund story and `DEMO-42` to its blocker. Replace these examples in every step, including the agent prompts, with the actual keys shown on your site.
+
+1. Create a story **DEMO-41** "Add refund endpoint" with this description:
    `Customers can request a refund via the API. Acceptance criteria: refund is stored and an email is sent.`
    Set a due date about two weeks from today.
-2. Create a second story **DEMO-B** "Payment provider contract". Leave it in To Do.
-3. Open DEMO-A → link work item → **is blocked by** → DEMO-B.
-4. Move DEMO-A to **In Progress**. (This moment becomes the "baseline".)
-5. Wait one minute, then on DEMO-A:
+2. Create a second story **DEMO-42** "Payment provider contract". Leave it in To Do.
+3. Open DEMO-41 → link work item → **is blocked by** → DEMO-42.
+4. Move DEMO-41 to **In Progress**. (This moment becomes the "baseline".)
+5. Wait one minute, then on DEMO-41:
    - edit the description and add a line `Partial refunds are allowed.`
    - move the due date three days earlier,
    - add a comment: `Do partial refunds include shipping costs?`
 
 ## 3. Issue panel
-1. On DEMO-A, open **Apps → Context Preflight** (or the panel button under the summary).
+1. On DEMO-41, open **Apps → Context Preflight** (or the panel button under the summary).
 2. Expected: verdict **STOP** with
-   - `Blocked by DEMO-B, which is still To Do` (STOP),
+   - `Blocked by DEMO-42, which is still To Do` (STOP),
    - `Unanswered question from <you>` (CHECK),
    - `Description edited 1× since work started` with who and when (CHECK),
    - `Deadline moved earlier: <old> → <new>` (CHECK).
-3. Move DEMO-B to **Done**, press **Re-check**. Expected: verdict **CHECK** (the blocker is gone).
+3. Move DEMO-42 to **Done**. Return to DEMO-41 and press **Re-check**. Expect **CHECK** with three findings. The blocker has cleared.
 4. Press **Mark reviewed**. Expected: verdict **GO**, "1 reviewed finding(s) hidden".
-5. Edit the description of DEMO-A again and press **Re-check**. Expected: **CHECK** again – only the new change is shown.
+5. After **GO** appears, add `Refunds over 500 EUR need manager approval.` on a new line in DEMO-41. Save and press **Re-check**. Expect **CHECK** with the new approval rule. The reviewed question stays hidden. Leave this change unreviewed for the agent test.
 
 ## 4. Project page
 Open the project → tab **More** → **Context Preflight**. Expected: a table of open work items, worst first
@@ -38,10 +41,9 @@ Open the project → tab **More** → **Context Preflight**. Expected: a table o
 
 ## 5. Rovo agent (needs Rovo on the site)
 1. Open **Rovo chat** → agents → **Preflight Navigator**.
-2. On DEMO-A ask: *"Is this work item safe to continue?"* → the agent calls *Preflight a work item* and answers with the
-   verdict and the findings from step 3.
+2. Ask *"Is DEMO-41 safe to continue?"* using the actual key of the refund story. The agent calls *Preflight a work item*. Look for **CHECK** and the approval rule from step 3.5. If you see a request for a key, copy the full key from Jira into your question.
 3. Ask: *"Which items in DEMO are blocked or drifted?"* → it calls *Preflight a project*.
-4. Assign DEMO-A to yourself and ask: *"What can I safely work on next?"* → it calls *Preflight my open work*.
+4. Assign DEMO-41 to yourself and ask: *"What can I safely work on next?"* → it calls *Preflight my open work*.
    The list of your work items comes from the Teamwork Graph (Jira search only as fallback).
 
 ## 6. MCP tools (bonus: Best MCP App)
@@ -51,7 +53,7 @@ Open the project → tab **More** → **Context Preflight**. Expected: a table o
 **From an external AI client (Preview – we could not test this path ourselves, it follows Atlassian's documentation):**
 1. Atlassian Administration → Apps → Sites → your site → Connected apps → Context Preflight → turn on the tools.
 2. Add the remote MCP server `https://mcp.atlassian.com/forge/6c3647de-44e1-4faf-b2a4-6a233d41ac5a` to an MCP client (for example a coding agent).
-3. Ask the client: *"Before you implement DEMO-A, run the preflight."* It receives the same verdict and evidence.
+3. Ask the client: *"Before you implement DEMO-41, run the preflight."* Compare the verdict and evidence with the issue panel.
    If the call returns HTTP 401, allow the app under your Atlassian account → Connected apps (known Forge Preview issue).
 
 ## What to look for

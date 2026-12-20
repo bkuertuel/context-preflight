@@ -17,6 +17,7 @@ Use a Jira software project where you can link work items and set due dates. Cre
    Set a due date about two weeks from today.
 2. Create a second story **DEMO-42** "Payment provider contract". Leave it in To Do.
 3. Open DEMO-41 → link work item → **is blocked by** → DEMO-42.
+   - Use a link whose incoming description is **is blocked by**. The app reads the English words “blocked by”. With a different label such as “wird blockiert von”, it can show GO after a review even while DEMO-42 is open. If step 3.2 does not show STOP, check the link direction and wording before continuing.
 4. Move DEMO-41 to **In Progress**. (This moment becomes the "baseline".)
 5. Wait one minute, then on DEMO-41:
    - edit the description and add a line `Partial refunds are allowed.`
